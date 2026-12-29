@@ -1,0 +1,22 @@
+global:
+  log_level: INFO
+  output_format: json
+
+detection_rules:
+  zyxel_hardcoded_creds:
+    enabled: true
+    identifiers:
+      - "zyfwp"
+    log_sources:
+      - "auth.log"
+      - "syslog"
+  zoho_file_upload:
+    enabled: true
+    patterns:
+      - "/mdm/common/PayloadUpload"
+      - "/FileDownload.jsp"
+      - "is_api_call"
+    suspicious_extensions:
+      - ".jsp"
+      - ".war"
+      - ".sh"
